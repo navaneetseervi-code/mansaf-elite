@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MANSAF ELITE — Arabian & Tandoor | Belagavi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#fff;--amber:#E5A952;--muted:#9a9a9a;--line:rgba(255,255,255,.14);--serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);font-family:var(--sans);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);overflow-x:hidden;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:linear-gradient(to bottom,rgba(0,0,0,.85),transparent);backdrop-filter:blur(6px)}
+.brand{font-family:var(--serif);letter-spacing:.18em;font-size:14px;font-weight:500}
+.nav-links{display:flex;gap:18px;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nav-links a:hover{color:var(--fg)}
+.btn-outline{border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);transition:.25s}
+.btn-outline:hover{border-color:var(--amber);color:var(--amber)}
+.btn-amber{background:var(--amber);color:#000;font-weight:600;padding:13px 22px;border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.hero-wrap{height:175vh;position:relative}
+.hero-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-media{position:absolute;inset:0;background:#111;will-change:clip-path;clip-path:inset(14% 16% 14% 16% round 16px)}
+.hero-media::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(0,0,0,.3),rgba(0,0,0,.78))}
+.hero-copy{position:relative;z-index:2;text-align:center;padding:0 22px;max-width:720px}
+.eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;display:block}
+.hero-title{font-family:var(--serif);font-weight:300;font-size:clamp(40px,10vw,86px);line-height:1.02;letter-spacing:-.02em}
+.hero-sub{margin:18px auto 26px;max-width:440px;font-size:14px;color:rgba(255,255,255,.8);font-weight:300}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;overflow:hidden;white-space:nowrap}
+.track{display:inline-block;animation:marq 22s linear infinite;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sec{padding:76px 0}
+.statement{font-family:var(--serif);font-weight:300;font-size:clamp(28px,6.5vw,56px);line-height:1.18;color:var(--amber);max-width:860px}
+.philo{margin-top:26px;color:var(--muted);max-width:540px;font-size:15px;font-weight:300}
+.showcase{display:grid;gap:2px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dish-panel{position:relative;height:68vh;min-height:420px;background:#0c0c0c;overflow:hidden}
+.dish-panel::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 8%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.35))}
+.dish-meta{position:absolute;inset:auto 0 0 0;z-index:2;padding:28px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;max-width:1100px;margin:0 auto}
+.dish-num{font-size:11px;letter-spacing:.22em;color:var(--amber);display:block;margin-bottom:6px}
+.dish-name{font-family:var(--serif);font-weight:300;font-size:clamp(26px,5.5vw,44px);line-height:1.1}
+.dish-desc{font-size:13px;color:rgba(255,255,255,.72);margin-top:6px;max-width:420px}
+.dish-price{font-family:var(--serif);font-size:22px;color:var(--amber);white-space:nowrap}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.sec-title{font-family:var(--serif);font-weight:300;font-size:clamp(30px,6vw,48px)}
+.tabs{display:flex;gap:18px;overflow-x:auto;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-bottom:6px;border-bottom:1px solid transparent}
+.tab.active{color:var(--amber);border-color:var(--amber)}
+.menu-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.m-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.veg{background:#34c759}.dot.nonveg{background:#e5534b}
+.m-name{font-size:16px;font-weight:500}
+.m-desc{font-size:13px;color:var(--muted);font-weight:300}
+.m-right{display:flex;align-items:center;gap:14px;flex:none}
+.m-price{font-size:15px;color:var(--amber)}
+.add-btn{border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:12px;letter-spacing:.08em;transition:.2s}
+.add-btn:hover{border-color:var(--amber);color:var(--amber)}
+.qty-box{display:inline-flex;align-items:center;border:1px solid var(--amber);border-radius:999px;overflow:hidden}
+.qty-box button{padding:5px 11px;color:var(--amber);font-size:15px}
+.qty-box span{font-size:13px;min-width:20px;text-align:center}
+.reviews{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.reviews::-webkit-scrollbar{display:none}
+.rev-card{flex:0 0 84%;max-width:360px;scroll-snap-align:start;border:1px solid var(--line);padding:24px;border-radius:12px;background:#080808}
+.rev-stars{color:var(--amber);letter-spacing:3px;font-size:12px;margin-bottom:12px}
+.rev-text{font-family:var(--serif);font-weight:300;font-size:18px;line-height:1.45;margin-bottom:16px}
+.rev-author{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-size:15px}
+.faq-q span:last-child{color:var(--amber);font-size:20px;transition:.25s}
+.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 0 20px;color:var(--muted);font-size:14px;font-weight:300}
+.faq-item.open .faq-a{display:block}
+.loc-grid{display:grid;gap:24px}
+@media(min-width:768px){.loc-grid{grid-template-columns:1fr 1.2fr;align-items:center}}
+.map-frame{width:100%;height:280px;border:1px solid var(--line);border-radius:12px;filter:grayscale(100%) invert(92%) contrast(88%)}
+footer{border-top:1px solid var(--line);padding:34px 0 96px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.cart-bar{position:fixed;inset:auto 16px 16px 16px;z-index:45;max-width:520px;margin:0 auto;background:#111;border:1px solid var(--amber);border-radius:999px;padding:10px 10px 10px 20px;display:none;justify-content:space-between;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.8)}
+.cart-bar.show{display:flex}
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.84);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center}
+@media(min-width:640px){.modal-bg{align-items:center}}
+.modal-bg.open{display:flex}
+.sheet{width:100%;max-width:460px;background:#0a0a0a;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:24px 20px 28px;max-height:88vh;overflow-y:auto}
+@media(min-width:640px){.sheet{border-radius:18px}}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.sheet-title{font-family:var(--serif);font-size:24px;font-weight:300}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;background:#141414;border:1px solid var(--line);color:var(--fg);padding:12px;border-radius:8px;font:inherit;font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.seg button{border:1px solid var(--line);padding:10px;border-radius:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.seg button.active{border-color:var(--amber);color:var(--amber);background:rgba(229,169,82,.08)}
+.c-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+@media(max-width:600px){.nav-links a{display:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="#" class="brand">MANSAF ELITE</a>
+  <div class="nav-links">
+    <a href="#dishes">Signature</a>
+    <a href="#menu">Menu</a>
+    <a href="#visit">Visit</a>
+    <button class="btn-outline" onclick="openModal('reserveModal')">Reserve</button>
+  </div>
+</header>
+
+<section class="hero-wrap" id="hero">
+  <div class="hero-sticky">
+    <div class="hero-media" id="portal">
+      <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80" alt="Royal Arabian Mandi">
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">Nehru Nagar • Belagavi</span>
+      <h1 class="hero-title">Fire, Spice &amp; Majlis.</h1>
+      <p class="hero-sub">Slow-cooked Arabian Mandi, charcoal tandoor platters, and private family seating crafted for unhurried evenings.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-amber">Order on WhatsApp</a>
+        <button class="btn-outline" onclick="openModal('reserveModal')">Book a Table</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div class="track">ARABIAN MANDI &nbsp;•&nbsp; CHARCOAL TANDOOR &nbsp;•&nbsp; ROYAL MAJLIS SEATING &nbsp;•&nbsp; NEHRU NAGAR BELAGAVI &nbsp;•&nbsp; OPEN DAILY 11 AM – 11 PM &nbsp;•&nbsp; ARABIAN MANDI &nbsp;•&nbsp; CHARCOAL TANDOOR &nbsp;•&nbsp; ROYAL MAJLIS SEATING &nbsp;•&nbsp; NEHRU NAGAR BELAGAVI &nbsp;•&nbsp; OPEN DAILY 11 AM – 11 PM &nbsp;•&nbsp;</div></div>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow">The Craft</span>
+    <p class="statement">Traditional Arabian hospitality, slowed down over glowing embers in the heart of Belagavi.</p>
+    <p class="philo">Every platter is built to be shared—fragrant long-grain mandi rice infused with smoked spices, tender charcoal-kissed cuts, and warm family Majlis cabins.</p>
+  </div>
+</section>
+
+<section class="showcase" id="dishes"></section>
+
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Curated Menu</span><h2 class="sec-title">Order Direct</h2></div>
+      <span style="font-size:12px;color:var(--muted)">Tap + Add to build your WhatsApp order</span>
+    </div>
+    <div class="tabs" id="catTabs"></div>
+    <div id="menuList"></div>
+  </div>
+</section>
+
+<section class="sec" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow">Guest Notes</span>
+    <h2 class="sec-title" style="margin-bottom:24px">Belagavi Diners</h2>
+    <div class="reviews" id="revList"></div>
+  </div>
+</section>
+
+<section class="sec" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow">Details</span>
+    <h2 class="sec-title" style="margin-bottom:24px">Common Questions</h2>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<section class="sec" id="visit" style="border-top:1px solid var(--line)">
+  <div class="wrap loc-grid">
+    <div>
+      <span class="eyebrow">Visit Us</span>
+      <h2 class="sec-title" style="margin-bottom:14px">Nehru Nagar,<br>Belagavi</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:18px">Open Daily: 11:00 AM – 11:00 PM<br>Phone &amp; WhatsApp: +91 76769 49783<br>Dine-In • Family Majlis • Takeaway</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn-amber" href="https://maps.google.com/?q=Mansaf+Elite+Restaurant+Nehru+Nagar+Belagavi" target="_blank">Open in Maps</a>
+        <a class="btn-outline" href="tel:+917676949783">Call Now</a>
+      </div>
+    </div>
+    <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Mansaf%20Elite%20Restaurant%20Nehru%20Nagar%20Belagavi&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>© 2026 MANSAF ELITE • BELAGAVI</span>
+    <span>ARABIAN &amp; TANDOOR KITCHEN</span>
+  </footer>
+</div>
+
+<div class="cart-bar" id="cartBar">
+  <div><strong id="cartCount">0 items</strong> <span style="color:var(--muted);margin:0 6px">•</span> <span id="cartTotal" style="color:var(--amber)">₹0</span></div>
+  <button class="btn-amber" style="padding:10px 18px" onclick="openCheckout()">Review Order</button>
+</div>
+
+<div class="modal-bg" id="checkoutModal" onclick="bgClose(event,'checkoutModal')">
+  <div class="sheet">
+    <div class="sheet-head"><h3 class="sheet-title">Your Order</h3><button onclick="closeModal('checkoutModal')" style="font-size:22px;color:var(--muted)">✕</button></div>
+    <div class="seg">
+      <button id="modeTakeaway" class="active" onclick="setMode('Takeaway')">Takeaway</button>
+      <button id="modeDinein" onclick="setMode('Dine-In')">Dine-In</button>
+    </div>
+    <div id="checkoutItems" style="margin-bottom:14px"></div>
+    <div class="field"><label>Your Name</label><input id="orderName" placeholder="e.g. Sameer" /></div>
+    <div class="field"><label>Special Note (Optional)</label><input id="orderNote" placeholder="Less spicy, extra mayo, arrival time..." /></div>
+    <button class="btn-amber" style="width:100%" onclick="sendOrder()">Send Order on WhatsApp</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="reserveModal" onclick="bgClose(event,'reserveModal')">
+  <div class="sheet">
+    <div class="sheet-head"><h3 class="sheet-title">Reserve a Table</h3><button onclick="closeModal('reserveModal')" style="font-size:22px;color:var(--muted)">✕</button></div>
+    <div class="field"><label>Full Name</label><input id="resName" placeholder="Your name" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="field"><label>Date</label><input id="resDate" type="date" /></div>
+      <div class="field"><label>Time</label><select id="resTime"><option>1:00 PM</option><option>2:00 PM</option><option>7:30 PM</option><option selected>8:30 PM</option><option>9:30 PM</option></select></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="field"><label>Guests</label><select id="resGuests"><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option><option>8+ Group</option></select></div>
+      <div class="field"><label>Seating</label><select id="resSeat"><option>Family Majlis</option><option>Standard Table</option></select></div>
+    </div>
+    <button class="btn-amber" style="width:100%" onclick="sendReserve()">Confirm via WhatsApp</button>
+  </div>
+</div>
+
+<script>
+const PHONE = '917676949783';
+const SHOWCASE = [
+  {n:'01',name:'Royal Al-Faham Mandi',desc:'Charcoal-grilled Arabian spiced chicken over fragrant smoked mandi rice with tomato dakos & garlic toum.',price:'₹540',img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80'},
+  {n:'02',name:'Mutton Juicy Mandi',desc:'Slow-braised lamb shank falling off the bone, finished with toasted almonds and golden raisins.',price:'₹720',img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80'},
+  {n:'03',name:'Charcoal Mixed Grill Platter',desc:'Reshmi tikka, pepper al-faham, and seekh skewers blistered live over hardwood embers.',price:'₹680',img:'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80'},
+  {n:'04',name:'Private Family Majlis',desc:'Cushioned floor seating designed for Belagavi families and celebratory group feasts.',price:'Book Free',img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80'}
+];
+const MENU = [
+  {id:1,cat:'Arabian & Tandoor',veg:false,name:'Chicken Al-Faham Mandi (Half)',desc:'Smoky charcoal chicken with aromatic mandi rice & dips',price:540},
+  {id:2,cat:'Arabian & Tandoor',veg:false,name:'Mutton Juicy Mandi (Half)',desc:'Slow-cooked tender mutton with nuts & saffron rice',price:720},
+  {id:3,cat:'Arabian & Tandoor',veg:false,name:'Peri-Peri Al-Faham (Half)',desc:'Fiery spiced charcoal-grilled chicken served with kuboos',price:320},
+  {id:4,cat:'Arabian & Tandoor',veg:false,name:'Chicken Tandoori Platter',desc:'Classic clay-oven charred chicken with mint chutney',price:340},
+  {id:5,cat:'Veg Specials',veg:true,name:'Paneer Tikka Mandi',desc:'Smoked cottage cheese skewers over spiced mandi rice',price:420},
+  {id:6,cat:'Veg Specials',veg:true,name:'Tandoori Stuffed Mushroom',desc:'Char-grilled mushrooms glazed in roasted garlic masala',price:260},
+  {id:7,cat:'Veg Specials',veg:true,name:'Dal Makhani & Butter Naan',desc:'Slow-simmered black lentils with two crisp naans',price:240},
+  {id:8,cat:'Indo-Chinese',veg:false,name:'Dragon Chicken',desc:'Crispy wok-tossed strips with cashew & sweet chili glaze',price:280},
+  {id:9,cat:'Indo-Chinese',veg:true,name:'Crispy Chilli Baby Corn',desc:'Wok-fried golden baby corn with scallions & pepper',price:220}
+];
+const REVIEWS = [
+  {text:'Best Al-Faham Mandi in Nehru Nagar. The meat literally falls off the bone and the Majlis cabin is super comfortable for families.',author:'Ayaan K. • Belagavi'},
+  {text:'Clean ambience, generous platter portions, and the garlic mayo with peri-peri grill is unbeatable.',author:'Pratiksha S. • Belagavi'},
+  {text:'Came with 8 friends for dinner—service was fast even on a Sunday night. Mutton Mandi is a must-try.',author:'Rohan M. • Belagavi'}
+];
+const FAQS = [
+  {q:'Do you have private Majlis seating for families?',a:'Yes, we have dedicated cushioned Majlis cabins for families and groups. Reserve ahead on weekends.'},
+  {q:'Is everything served Halal?',a:'Yes, 100% of our meats are freshly sourced and Halal certified.'},
+  {q:'How does WhatsApp ordering work?',a:'Pick your dishes above, choose Takeaway or Dine-In, and tap Send Order—your itemized list goes straight to our kitchen WhatsApp.'},
+  {q:'Is parking available near the restaurant?',a:'Yes, convenient two-wheeler and car parking is available right outside in Nehru Nagar.'}
+];
+
+let activeCat = 'All', cart = {}, orderMode = 'Takeaway';
+const cats = ['All', 'Arabian & Tandoor', 'Veg Specials', 'Indo-Chinese'];
+
+document.getElementById('dishes').innerHTML = SHOWCASE.map(d => `
+  <article class="dish-panel">
+    <img src="${d.img}" alt="${d.name}" loading="lazy">
+    <div class="dish-meta">
+      <div><span class="dish-num">${d.n}</span><h3 class="dish-name">${d.name}</h3><p class="dish-desc">${d.desc}</p></div>
+      <div class="dish-price">${d.price}</div>
+    </div>
+  </article>`).join('');
+
+document.getElementById('revList').innerHTML = REVIEWS.map(r => `
+  <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">“${r.text}”</p><div class="rev-author">${r.author
